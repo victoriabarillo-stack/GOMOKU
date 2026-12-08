@@ -7,7 +7,46 @@ from datetime import datetime
 TAMANHO = 15
 ARQUIVO_STATS = "estatisticas_gomoku.csv"
 
-st.set_page_config(page_title="Gomoku Single-Player", layout="centered")
+# 1. Altera o layout para "wide" para dar espaço às 15 colunas sem cortar as pedras
+st.set_page_config(page_title="Gomoku Single-Player", layout="wide")
+
+# 2. CSS para ajustar o tamanho das células, remover bordas largas e dar visual de tabuleiro
+st.markdown("""
+<style>
+    /* Centraliza o container principal com largura suficiente para 15 colunas */
+    .block-container {
+        max-width: 760px !important;
+        padding-top: 2rem !important;
+    }
+    /* Remove o espaço excessivo entre as colunas do tabuleiro */
+    div[data-testid="stHorizontalBlock"] {
+        gap: 2px !important;
+    }
+    div[data-testid="column"] {
+        min-width: 0 !important;
+        padding: 0 !important;
+    }
+    /* Estiliza cada botão do tabuleiro como uma casa quadrada de madeira */
+    div[data-testid="column"] button {
+        width: 100% !important;
+        min-width: 38px !important;
+        height: 38px !important;
+        padding: 0px !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+        background-color: #DEB887 !important;
+        border: 1px solid #8B5A2B !important;
+        border-radius: 3px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    div[data-testid="column"] button:hover {
+        background-color: #D2A679 !important;
+        border-color: #5C3A18 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 def carregar_estatisticas():
     if not os.path.exists(ARQUIVO_STATS) or os.path.getsize(ARQUIVO_STATS) == 0:
