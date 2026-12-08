@@ -13,35 +13,42 @@ st.set_page_config(page_title="Gomoku Single-Player", layout="wide")
 # 2. CSS para ajustar o tamanho das células, remover bordas largas e dar visual de tabuleiro
 st.markdown("""
 <style>
-    /* Centraliza o container principal com largura suficiente para 15 colunas */
-    .block-container {
-        max-width: 760px !important;
+    /* Alarga o container principal para comportar 15 colunas grandes (aprox. o dobro) */
+    div[data-testid="stMainBlockContainer"], .block-container {
+        max-width: 980px !important;
         padding-top: 2rem !important;
     }
-    /* Remove o espaço excessivo entre as colunas do tabuleiro */
+    /* Aproxima as 15 colunas */
     div[data-testid="stHorizontalBlock"] {
-        gap: 2px !important;
+        gap: 3px !important;
     }
-    div[data-testid="column"] {
+    div[data-testid="stColumn"], div[data-testid="column"] {
         min-width: 0 !important;
+        flex: 1 1 0% !important;
         padding: 0 !important;
     }
-    /* Estiliza cada botão do tabuleiro como uma casa quadrada de madeira */
-    div[data-testid="column"] button {
+    /* Dobra o tamanho de cada casa para 58x58px e aplica visual de madeira */
+    div[data-testid="stColumn"] button, div[data-testid="column"] button {
         width: 100% !important;
-        min-width: 38px !important;
-        height: 38px !important;
+        min-width: 54px !important;
+        height: 54px !important;
         padding: 0px !important;
-        font-size: 20px !important;
-        line-height: 1 !important;
+        margin: 0px !important;
         background-color: #DEB887 !important;
-        border: 1px solid #8B5A2B !important;
-        border-radius: 3px !important;
+        border: 1.5px solid #8B5A2B !important;
+        border-radius: 4px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
     }
-    div[data-testid="column"] button:hover {
+    /* Aumenta o tamanho da pedra (emoji) dentro do botão sem cortar */
+    div[data-testid="stColumn"] button p, div[data-testid="column"] button p {
+        font-size: 32px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    div[data-testid="stColumn"] button:hover, div[data-testid="column"] button:hover {
         background-color: #D2A679 !important;
         border-color: #5C3A18 !important;
     }
