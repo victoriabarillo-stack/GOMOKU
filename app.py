@@ -9,7 +9,7 @@ ARQUIVO_STATS = "estatisticas_gomoku.csv"
 
 st.set_page_config(page_title="Gomoku Single-Player", layout="wide")
 
-# Estilo visual do tabuleiro (mantido para as pedras não cortarem)
+# Estilo visual do tabuleiro 
 st.markdown("""
 <style>
     div[data-testid="stMainBlockContainer"], .block-container {
@@ -50,7 +50,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# --- FUNÇÕES DO ARQUIVO CSV (USANDO MÓDULO BÁSICO CSV) ---
+# --- FUNÇÕES DO ARQUIVO CSV  ---
 
 def iniciar_arquivo_csv():
     # Se o arquivo não existe ou está vazio, cria com o cabeçalho
@@ -237,7 +237,7 @@ if "tab" not in st.session_state:
     st.session_state.jogadas = 0
     st.session_state.msg = "Sua vez! Você joga com as pedras **Pretas (⚫)**."
 
-st.title("⚫ Gomoku (5 em Linha) ⚪")
+st.title("⚫ Gomoku ⚪")
 
 v, d, e = contar_placar()
 st.markdown(f"📊 **Placar:** 🏆 Vitórias: **{v}** | 💀 Derrotas: **{d}** | 🤝 Empates: **{e}**")
