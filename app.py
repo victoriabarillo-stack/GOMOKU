@@ -275,7 +275,7 @@ for r in range(TAMANHO):
         clicou = cols[c].button(texto_botao, key=f"{r}_{c}")
 
         if clicou and st.session_state.ativo and valor == 0:
-            # Jogada do jogador humano (1)
+            # Jogada do jogador (1)
             st.session_state.tab[r][c] = 1
             st.session_state.jogadas = st.session_state.jogadas + 1
 
