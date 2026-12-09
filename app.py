@@ -9,7 +9,7 @@ ARQUIVO_STATS = "estatisticas_gomoku.csv"
 
 st.set_page_config(page_title="Gomoku Single-Player", layout="wide")
 
-# Estilo visual do tabuleiro 
+# Tabuleiro 
 st.markdown("""
 <style>
     div[data-testid="stMainBlockContainer"], .block-container {
@@ -200,6 +200,16 @@ def calcular_pontos(tab, r, c, jogador):
                 pontos = pontos + 20
 
     return pontos
+
+ def draw_win_line(self, line):
+        """Draw a green line over the winning sequence."""
+        if not line or len(line) < 2:
+            return
+        start = self.dot_list[BOARD_SIZE * line[0][0] + line[0][1]]
+        end = self.dot_list[BOARD_SIZE * line[-1][0] + line[-1][1]]
+        start_pos = (int(start[0] + self.white.get_width() / 2), int(start[1] + self.white.get_height() / 2))
+        end_pos = (int(end[0] + self.white.get_width() / 2), int(end[1] + self.white.get_height() / 2))
+        pygame.draw.line(self.screen, (0, 255, 0), start_pos, end_pos, 6)
 
 def escolher_jogada_ia(tab, dificuldade):
     opcoes = buscar_casas_vizinhas(tab)
