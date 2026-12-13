@@ -53,18 +53,17 @@ st.markdown("""
 # --- FUNÇÕES DO ARQUIVO CSV  ---
 
 def iniciar_arquivo_csv():
-    # Se o arquivo não existe ou está vazio, cria com o cabeçalho
     if not os.path.exists(ARQUIVO_STATS) or os.path.getsize(ARQUIVO_STATS) == 0:
-        arquivo = open(ARQUIVO_STATS, "w", newline="", encoding="utf-8")
-        escritor = csv.writer(arquivo)
+        arquivo = open(ARQUIVO_STATS, "w", newline="", encoding="utf-8-sig")
+        escritor = csv.writer(arquivo, delimiter=";")
         escritor.writerow(["Data_Hora", "Dificuldade", "Resultado", "Jogadas"])
         arquivo.close()
 
 def salvar_partida(dificuldade, resultado, jogadas):
     iniciar_arquivo_csv()
     agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    arquivo = open(ARQUIVO_STATS, "a", newline="", encoding="utf-8")
-    escritor = csv.writer(arquivo)
+    arquivo = open(ARQUIVO_STATS, "a", newline="", encoding="utf-8-sig")
+    escritor = csv.writer(arquivo, delimiter=";")
     escritor.writerow([agora, dificuldade, resultado, jogadas])
     arquivo.close()
 
@@ -74,9 +73,9 @@ def contar_placar():
     derrotas = 0
     empates = 0
 
-    arquivo = open(ARQUIVO_STATS, "r", encoding="utf-8")
-    leitor = csv.reader(arquivo)
-    next(leitor, None)  # Pula a primeira linha (cabeçalho)
+    arquivo = open(ARQUIVO_STATS, "r", encoding="utf-8-sig")
+    leitor = csv.reader(arquivo, delimiter=";")
+    next(leitor, None)
 
     for linha in leitor:
         if len(linha) >= 3:
@@ -252,10 +251,10 @@ if col2.button("🔄 Novo Jogo"):
     st.session_state.msg = "Sua vez! Você joga com as pedras **Pretas (⚫)**."
     st.rerun()
 
-arquivo_para_baixar = open(ARQUIVO_STATS, "r", encoding="utf-8")
+arquivo_para_baixar = open(ARQUIVO_STATS, "r", encoding="utf-8-sig")
 conteudo_csv = arquivo_para_baixar.read()
 arquivo_para_baixar.close()
-col3.download_button("📥 Baixar CSV", data=conteudo_csv, file_name="estatisticas_gomoku.csv", mime="text/csv")
+col3.download_button("📥 Baixar CSV", data=conteudo_csv.encode("utf-8-sig"), file_name="estatisticas_gomoku.csv", mime="text/csv")
 
 st.info(st.session_state.msg)
 
