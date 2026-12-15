@@ -6,65 +6,58 @@ from datetime import datetime
 
 st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="wide")
 
-# CSS ajustado para o DOBRO DO TAMANHO (1400px de largura / casas de 72px)
 st.markdown("""
 <style>
-    /* Dobra a largura máxima do container para 1400px */
-    .block-container {
-        max-width: 1400px !important;
+    div[data-testid="stMainBlockContainer"], .block-container {
+        max-width: 980px !important;
         padding-top: 2rem !important;
-        margin: 0 auto !important;
     }
-
-    /* Aumenta levemente o espaçamento entre as colunas */
     div[data-testid="stHorizontalBlock"] {
-        gap: 4px !important;
+        gap: 3px !important;
     }
-
-    /* Mantém o encolhimento proporcional das 15 colunas */
-    div[data-testid="stColumn"] {
-        min-width: 0px !important;
-        flex: 1 1 0px !important;
+    div[data-testid="stColumn"], div[data-testid="column"] {
+        min-width: 0 !important;
+        flex: 1 1 0% !important;
+        padding: 0 !important;
     }
-
-    /* Dobra a altura das casas (72px) e o tamanho das pedras (36px) */
-    div[data-testid="stHorizontalBlock"] button {
-        background-color: #DEB887 !important;
-        border: 2px solid #8B5A2B !important;
-        border-radius: 6px !important;
+    div[data-testid="stColumn"] button, div[data-testid="column"] button {
         width: 100% !important;
-        height: 72px !important;
-        min-height: 72px !important;
+        min-width: 54px !important;
+        height: 54px !important;
         padding: 0px !important;
-        margin: -4px 0px !important;
+        margin: 0px !important;
+        background-color: #DEB887 !important;
+        border: 1.5px solid #8B5A2B !important;
+        border-radius: 4px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        font-size: 36px !important;
+    }
+    div[data-testid="stColumn"] button p, div[data-testid="column"] button p {
+        font-size: 32px !important;
         line-height: 1 !important;
-        color: black !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
-
-    div[data-testid="stHorizontalBlock"] button:hover {
+    div[data-testid="stColumn"] button:hover, div[data-testid="column"] button:hover {
         background-color: #D2A679 !important;
-        border-color: #5C3A21 !important;
+        border-color: #5C3A18 !important;
     }
-
     /* Destaque verde para a linha vencedora */
-    div[data-testid="stHorizontalBlock"] button[kind="primary"] {
+    div[data-testid="stColumn"] button[kind="primary"], div[data-testid="column"] button[kind="primary"] {
         background-color: #4CAF50 !important;
-        border: 3px solid #1B5E20 !important;
+        border: 2px solid #1B5E20 !important;
     }
-
-    /* Mantém os botões do topo (Novo Jogo / Baixar CSV) em tamanho normal */
+    /* Mantém os botões do topo (Novo Jogo / Baixar CSV) no tamanho normal */
     div[data-testid="stHorizontalBlock"]:first-of-type button {
         background-color: #F0F2F6 !important;
         border: 1px solid #CCCCCC !important;
         height: auto !important;
-        min-height: 40px !important;
+        min-height: 38px !important;
         padding: 0.4rem 0.75rem !important;
+    }
+    div[data-testid="stHorizontalBlock"]:first-of-type button p {
         font-size: 16px !important;
-        margin: 0px !important;
     }
 </style>
 """, unsafe_allow_html=True)
