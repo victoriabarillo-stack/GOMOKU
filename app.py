@@ -4,38 +4,65 @@ import csv
 import os
 from datetime import datetime
 
-st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="centered")
+# 1. Mude para layout="wide" para caberem as 15 colunas sem espremer os botões
+st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="wide")
 
-# --- CSS PERSONALIZADO (TABULEIRO DE MADEIRA E DESTAQUE DE VITÓRIA) ---
+# 2. CSS corrigido para forçar colunas compactas e centralizar as pedras
 st.markdown("""
 <style>
-    /* Estilo geral dos botões do tabuleiro (casas vazias e pedras) */
+    /* Limita a largura máxima da página e centraliza o conjunto */
+    .block-container {
+        max-width: 720px !important;
+        padding-top: 2rem !important;
+        margin: 0 auto !important;
+    }
+
+    /* Remove o espaçamento (gap) entre as 15 colunas do tabuleiro */
+    div[data-testid="stHorizontalBlock"] {
+        gap: 2px !important;
+    }
+
+    /* Força cada coluna do tabuleiro a encolher até caber na linha */
+    div[data-testid="stColumn"] {
+        min-width: 0px !important;
+        flex: 1 1 0px !important;
+    }
+
+    /* Estilo quadrado e centralizado dos botões do tabuleiro */
     div[data-testid="stHorizontalBlock"] button {
         background-color: #DEB887 !important;
         border: 1px solid #8B5A2B !important;
         border-radius: 4px !important;
+        width: 100% !important;
         height: 36px !important;
         min-height: 36px !important;
         padding: 0px !important;
-        font-size: 20px !important;
+        margin: -6px 0px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 18px !important;
         line-height: 1 !important;
         color: black !important;
-        margin: -6px 0px !important;
     }
+
     div[data-testid="stHorizontalBlock"] button:hover {
         background-color: #D2A679 !important;
         border-color: #5C3A21 !important;
     }
-    /* Destaque verde para a linha vencedora (botões primários) */
+
+    /* Destaque verde para a linha vencedora */
     div[data-testid="stHorizontalBlock"] button[kind="primary"] {
         background-color: #4CAF50 !important;
         border: 2px solid #1B5E20 !important;
     }
-    /* Mantém os botões do cabeçalho (Novo Jogo / Baixar CSV) com visual normal */
+
+    /* Restaura o estilo normal apenas para os botões do topo (Novo Jogo / Baixar CSV) */
     div[data-testid="stHorizontalBlock"]:first-of-type button {
         background-color: #F0F2F6 !important;
         border: 1px solid #CCCCCC !important;
         height: auto !important;
+        min-height: 38px !important;
         padding: 0.4rem 0.75rem !important;
         font-size: 16px !important;
         margin: 0px !important;
