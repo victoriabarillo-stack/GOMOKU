@@ -4,44 +4,43 @@ import csv
 import os
 from datetime import datetime
 
-# 1. Mude para layout="wide" para caberem as 15 colunas sem espremer os botões
 st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="wide")
 
-# 2. CSS corrigido para forçar colunas compactas e centralizar as pedras
+# CSS ajustado para o DOBRO DO TAMANHO (1400px de largura / casas de 72px)
 st.markdown("""
 <style>
-    /* Limita a largura máxima da página e centraliza o conjunto */
+    /* Dobra a largura máxima do container para 1400px */
     .block-container {
-        max-width: 720px !important;
+        max-width: 1400px !important;
         padding-top: 2rem !important;
         margin: 0 auto !important;
     }
 
-    /* Remove o espaçamento (gap) entre as 15 colunas do tabuleiro */
+    /* Aumenta levemente o espaçamento entre as colunas */
     div[data-testid="stHorizontalBlock"] {
-        gap: 2px !important;
+        gap: 4px !important;
     }
 
-    /* Força cada coluna do tabuleiro a encolher até caber na linha */
+    /* Mantém o encolhimento proporcional das 15 colunas */
     div[data-testid="stColumn"] {
         min-width: 0px !important;
         flex: 1 1 0px !important;
     }
 
-    /* Estilo quadrado e centralizado dos botões do tabuleiro */
+    /* Dobra a altura das casas (72px) e o tamanho das pedras (36px) */
     div[data-testid="stHorizontalBlock"] button {
         background-color: #DEB887 !important;
-        border: 1px solid #8B5A2B !important;
-        border-radius: 4px !important;
+        border: 2px solid #8B5A2B !important;
+        border-radius: 6px !important;
         width: 100% !important;
-        height: 36px !important;
-        min-height: 36px !important;
+        height: 72px !important;
+        min-height: 72px !important;
         padding: 0px !important;
-        margin: -6px 0px !important;
+        margin: -4px 0px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        font-size: 18px !important;
+        font-size: 36px !important;
         line-height: 1 !important;
         color: black !important;
     }
@@ -54,22 +53,21 @@ st.markdown("""
     /* Destaque verde para a linha vencedora */
     div[data-testid="stHorizontalBlock"] button[kind="primary"] {
         background-color: #4CAF50 !important;
-        border: 2px solid #1B5E20 !important;
+        border: 3px solid #1B5E20 !important;
     }
 
-    /* Restaura o estilo normal apenas para os botões do topo (Novo Jogo / Baixar CSV) */
+    /* Mantém os botões do topo (Novo Jogo / Baixar CSV) em tamanho normal */
     div[data-testid="stHorizontalBlock"]:first-of-type button {
         background-color: #F0F2F6 !important;
         border: 1px solid #CCCCCC !important;
         height: auto !important;
-        min-height: 38px !important;
+        min-height: 40px !important;
         padding: 0.4rem 0.75rem !important;
         font-size: 16px !important;
         margin: 0px !important;
     }
 </style>
 """, unsafe_allow_html=True)
-
 
 # =====================================================================
 # CLASSE 1: GERENCIADOR DE DADOS E ESTATÍSTICAS (CSV)
