@@ -1,3 +1,9 @@
+import streamlit as st
+import random
+import csv
+import os
+from datetime import datetime
+
 st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="wide")
 
 st.markdown("""
