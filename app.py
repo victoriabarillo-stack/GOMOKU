@@ -54,7 +54,7 @@ st.markdown("""
     }
     /* Mantém os botões do topo (Novo Jogo / Baixar CSV) no tamanho normal */
     div[data-testid="stHorizontalBlock"]:first-of-type button {
-        background-color: #47D9E9 !important;
+        background-color: #277D87 !important;
         border: 1px solid #CCCCCC !important;
         height: auto !important;
         min-height: 38px !important;
