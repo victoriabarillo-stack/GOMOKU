@@ -139,10 +139,7 @@ class InteligenciaArtificial:
                                     if (nr, nc) not in casas_livres:
                                         casas_livres.append((nr, nc))
 
-        if len(casas_livres) == 0:
-            meio = self.tamanho // 2
-            casas_livres.append((meio, meio))
-
+       
         return casas_livres
 
     def calcular_pontos(self, grade, r, c, jogador):
