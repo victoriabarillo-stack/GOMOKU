@@ -335,7 +335,7 @@ for r in range(jogo.tamanho):
                         jogo.fazer_jogada(ia_r, ia_c, 2)
 
                         if jogo.verificar_vitoria(ia_r, ia_c, 2):
-                            jogo.mensagem =  **Fim de jogo! O Computador venceu.**"
+                            jogo.mensagem =  "**Fim de jogo! O Computador venceu.**"
                             stats.salvar_partida(dificuldade, "Derrota (Computador)", jogo.jogadas)
                         elif jogo.tabuleiro_cheio():
                             jogo.ativo = False
