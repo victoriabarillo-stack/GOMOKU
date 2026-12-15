@@ -1,9 +1,3 @@
-import streamlit as st
-import random
-import csv
-import os
-from datetime import datetime
-
 st.set_page_config(page_title="Gomoku POO", page_icon="⚫", layout="wide")
 
 st.markdown("""
@@ -44,13 +38,17 @@ st.markdown("""
         border-color: #5C3A18 !important;
     }
     /* Destaque verde para a linha vencedora */
-    div[data-testid="stColumn"] button[kind="primary"], div[data-testid="column"] button[kind="primary"] {
+    div[data-testid="stColumn"] button[kind="primary"],
+    div[data-testid="column"] button[kind="primary"],
+    div[data-testid="stColumn"] button[data-testid="stBaseButton-primary"],
+    div[data-testid="column"] button[data-testid="stBaseButton-primary"] {
         background-color: #4CAF50 !important;
-        border: 2px solid #1B5E20 !important;
+        border: 3px solid #1B5E20 !important;
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.8) !important;
     }
     /* Mantém os botões do topo (Novo Jogo / Baixar CSV) no tamanho normal */
     div[data-testid="stHorizontalBlock"]:first-of-type button {
-        background-color: #F0F2F6 !important;
+        background-color: #47D9E9 !important;
         border: 1px solid #CCCCCC !important;
         height: auto !important;
         min-height: 38px !important;
@@ -293,12 +291,12 @@ st.markdown(f"📊 **Placar:** 🏆 Vitórias: **{v}** | 💀 Derrotas: **{d}** 
 col1, col2, col3 = st.columns([2, 1, 2])
 dificuldade = col1.radio("Dificuldade:", ["Fácil", "Difícil"], index=1, horizontal=True)
 
-if col2.button("🔄 Novo Jogo"):
+if col2.button("Novo Jogo"):
     jogo.reiniciar()
     st.rerun()
 
 col3.download_button(
-    "📥 Baixar CSV",
+    "Baixar Histórico de jogadas",
     data=stats.ler_conteudo_download(),
     file_name="estatisticas_gomoku.csv",
     mime="text/csv"
@@ -323,7 +321,7 @@ for r in range(jogo.tamanho):
             # 1. Turno do Jogador Humano
             if jogo.fazer_jogada(r, c, 1):
                 if jogo.verificar_vitoria(r, c, 1):
-                    jogo.mensagem = "🎉 **Parabéns! Você venceu a partida!**"
+                    jogo.mensagem = "**Parabéns! Você venceu a partida!**"
                     stats.salvar_partida(dificuldade, "Vitória (Jogador)", jogo.jogadas)
                 elif jogo.tabuleiro_cheio():
                     jogo.ativo = False
@@ -337,11 +335,11 @@ for r in range(jogo.tamanho):
                         jogo.fazer_jogada(ia_r, ia_c, 2)
 
                         if jogo.verificar_vitoria(ia_r, ia_c, 2):
-                            jogo.mensagem = "💀 **Fim de jogo! O Computador venceu.**"
+                            jogo.mensagem =  **Fim de jogo! O Computador venceu.**"
                             stats.salvar_partida(dificuldade, "Derrota (Computador)", jogo.jogadas)
                         elif jogo.tabuleiro_cheio():
                             jogo.ativo = False
-                            jogo.mensagem = "🤝 **Empate! O tabuleiro ficou cheio.**"
+                            jogo.mensagem = " **Empate! O tabuleiro ficou cheio.**"
                             stats.salvar_partida(dificuldade, "Empate", jogo.jogadas)
                         else:
                             jogo.mensagem = f"O computador jogou na linha {ia_r + 1}, coluna {ia_c + 1}. Sua vez!"
